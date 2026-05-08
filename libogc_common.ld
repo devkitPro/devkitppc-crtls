@@ -32,9 +32,10 @@ SECTIONS {
 		*(SORT(.text.sorted.*))
 		*(.text .iplt .stub .text.* .gnu.linkonce.t.*)
 		KEEP( *(SORT_NONE(.fini)) )
-	} :text = 0
 
-	. = ALIGN(32);
+		/* Ensure segment size is 32-byte aligned */
+		. = ALIGN(32);
+	} :text = 0
 
 	/* Read-only data */
 	.rodata : {
@@ -109,6 +110,9 @@ SECTIONS {
 		*(.sdata .sdata.* .gnu.linkonce.s.*)
 		*(.lit8)
 		*(.lit4)
+
+		/* Ensure segment size is 32-byte aligned */
+		. = ALIGN(32);
 	} :data = 0
 
 	.sbss . (NOLOAD) : {
@@ -124,6 +128,9 @@ SECTIONS {
 		*(.dynbss)
 		*(.bss .bss.* .gnu.linkonce.b.*)
 		*(COMMON)
+
+		/* Ensure segment size is 32-byte aligned */
+		. = ALIGN(32);
 	} :bss
 
 	PROVIDE_HIDDEN( __bss_start = ADDR(.bss)                );
